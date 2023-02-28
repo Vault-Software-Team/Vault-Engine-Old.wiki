@@ -1,1 +1,1 @@
-This section covers about the game engine's GUI
+The editor is the game engines GUI (Graphical User Interface) With it you can make levels for your game easily
