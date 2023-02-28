@@ -11,7 +11,7 @@ The console displays logs from scripting languages and errors \
 # Hierarchy
 The hierarchy displays all the game objects currently in the scene \
 ![image](https://user-images.githubusercontent.com/78621430/221892115-42bfab18-2c3f-4dd3-a033-3f370e2ebabb.png)
-To load a 3D Model, you just have to drag the model file (.obj, .gltf, .blend etc.) to the title bar of a hierarchy
+\ To load a 3D Model, you just have to drag the model file (.obj, .gltf, .blend etc.) to the title bar of a hierarchy
 
 # Scene
 The scene view is a window where the level gets rendered in \
