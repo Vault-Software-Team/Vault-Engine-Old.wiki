@@ -1,1 +1,1 @@
-This section covers about the game engine's UI
+This section covers about the game engine's GUI
