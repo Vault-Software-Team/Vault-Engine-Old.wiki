@@ -24,3 +24,6 @@ The text editor is a very simple text editor that is built into Vault Engine, it
 # Inspector
 The inspector can only currently edit material files, simply drag and drop a **.material** file in the title bar of the window! \
 ![image](https://user-images.githubusercontent.com/78621430/221892743-e03837f0-23ec-4b85-9157-5416b5f093f3.png)
+
+# Configuration
+To change the games width, height, name, ambient lightning etc. Go to **File** -> **Config**, DO NOT Forget to click save!
