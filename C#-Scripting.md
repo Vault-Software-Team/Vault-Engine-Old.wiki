@@ -91,8 +91,11 @@ float NegativeInfinity
 ```
 
 # Component Cheatsheet
+NOTE: The component names are the type names to get a component with, Example: GetComponent<CameraComponent>();
 ## Transform
 ```cs
+// To get
+
 // Functions
 void LookAt(Vector3 target_position);
 
@@ -105,9 +108,97 @@ Vector3 up;
 Vector3 right;
 // Example: transform.position = new Vector3(1, 0, 0);
 ```
-## Spritesheet Animation
+## SpritesheetAnimation
 ```cs
 // Variables
 string currentAnimation;
 // Example: spritesheetAnimation.currentAnimation = "walk";
+```
+## SpriteRenderer
+```cs
+// Variables
+string texture; // contains the path of the texture file, you can set a new texture by setting a new path, texture = "assets/new.png"
+Vector3 color; // the color of the sprite
+```
+## SpriteAnimation
+```cs
+// Variables
+string currentAnimation;
+// Example: spritesheetAnimation.currentAnimation = "walk";
+```
+## Rigidbody3D
+```cs
+// Functions
+void AddForce(Vector3 force);
+void AddTorque(Vector3 torque);
+void AddForceAtPosition(Vector3 force, Vector3 pos);
+void SetVelocity(Vector3 velocity);
+Vector3 GetVelocity();
+void SetAngularVelocity(Vector3 AngularVelocity);
+Vector3 GetAngularVelocity();
+void SetPosition(Vector3 pos);
+// Example rigidbody3d.AddForce(new Vector3(25, 0, 0));
+```
+## Rigidbody2D
+```cs
+// Functions
+void SetVelocity(float x, float y);
+void SetAngularVelocity(float velocity);
+void SetPosition(float x, float y);
+void Force(float x, float y);
+void Torque(float torque);
+
+// Variables
+Vector2 velocity;
+int type;
+
+// Example: rigidbody2d.SetVelocity(5, 0);
+```
+## CameraComponent
+```cs
+// Variables
+float fov;
+float near;
+float far;
+bool mode2D; // If the camera is rendered in 2D
+```
+## BoxCollider3D
+```cs
+// Variables
+Vector3 size // The colliders size boundaries
+```
+
+## BoxCollider2D
+```cs
+// Variables
+float density;
+float friction;
+float restitution;
+float restitutionThreshold;
+bool trigger;
+```
+
+## Bloom
+```cs
+// Variables
+Vector3 color; // the blooms color
+```
+
+## Audio3D
+```cs
+// Variables
+float volume;
+float pitch;
+float max_distance;
+bool loop;
+Vector3 velocity;
+string audioClip;
+```
+
+## Text3D
+```cs
+// Variables
+string text;
+float scale; // The text size/scale
+float y_offset; // How far the lines should be
 ```
