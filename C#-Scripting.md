@@ -56,6 +56,7 @@ Getting a component, like Transform or Rigidbody2D is very easy! It is similar t
 2. Note: most Vector2, Vector3 etc. need to be **set** to change the value! meaning you cannot do transform.position.x = 5; ! it must be transform.position = new Vector3(0,0,0); Heres an example for moving the GameObject: \
 ![image](https://github.com/Vault-Software-Team/Vault-Engine/assets/78621430/4513e7fa-41b6-4e2a-82d5-d2fd9635e3cd)
 
+// Mathf is contained in Vault namespace, you must have using Vault; at the top of your script file.
 # Mathf API Cheatsheet
 ```cs
 // Vault.Mathf
@@ -201,4 +202,270 @@ string audioClip;
 string text;
 float scale; // The text size/scale
 float y_offset; // How far the lines should be
+```
+
+# Main API Cheatsheet
+## Main
+```cs
+// class Main in Vault namespace
+// Functions
+void ExitProgram();
+// Variables;
+float deltaTime;
+
+// Example: Main.ExitProgram()
+// Example 2: Mathf.Lerp(transform.position.x, target.position.x, speed * Main.deltaTime);
+```
+
+## GameObject
+```cs
+// class GameObject in Vault namespace
+string GetIDByName(string name);
+string GetIDByTag(string tag);
+void RemoveGameObject(string id); // BROKEN FOR NOW!
+void InstantiatePrefab(string prefab_path);
+void InstantiatePrefabWithProperties(string prefab_path, Vector3 position, Vector3 rotation, string parent_id) // parent_id is an optional argument, by default its NO_PARENT.
+
+// Example: GameObject.InstantiatePrefab("assets/prefabs/cube.prefab");
+```
+
+## Debug
+```cs
+// class Debug in Vault namespace
+void Log(string text);
+void Error(string text);
+void Warning(string text);
+
+// These print in the vault engines console
+```
+
+## Discord
+```cs
+// class Discord in Vault namespace
+void Init(client_id);
+void SetPresence(string details, string state, string largeImageKey, string largeImageText, string smallImageKey, string smallImageText);
+
+// Discord.Init("CLIENT_ID"); must be called in OnStart();
+// Discord.SetPresence can be called in OnUpdate
+```
+
+## Audio (2D Audio, kinda obselete)
+```cs
+// class Audio in Vault namespace
+void Play(string file, float volume, bool loop, int channel = -1);
+void Music(string file, float volume, bool loop);
+```
+
+## Input
+```cs
+// class Input in Vault namespace
+int KEY_SPACE = 32;
+int KEY_APOSTROPHE = 39;  /* ' */
+int KEY_COMMA = 44;  /* , */
+int KEY_MINUS = 45;  /* - */
+int KEY_PERIOD = 46;  /* . */
+int KEY_SLASH = 47;  /* / */
+int KEY_0 = 48;
+int KEY_1 = 49;
+int KEY_2 = 50;
+int KEY_3 = 51;
+int KEY_4 = 52;
+int KEY_5 = 53;
+int KEY_6 = 54;
+int KEY_7 = 55;
+int KEY_8 = 56;
+int KEY_9 = 57;
+int KEY_SEMICOLON = 59;  /* ; */
+int KEY_EQUAL = 61;  /* = */
+int KEY_A = 65;
+int KEY_B = 66;
+int KEY_C = 67;
+int KEY_D = 68;
+int KEY_E = 69;
+int KEY_F = 70;
+int KEY_G = 71;
+int KEY_H = 72;
+int KEY_I = 73;
+int KEY_J = 74;
+int KEY_K = 75;
+int KEY_L = 76;
+int KEY_M = 77;
+int KEY_N = 78;
+int KEY_O = 79;
+int KEY_P = 80;
+int KEY_Q = 81;
+int KEY_R = 82;
+int KEY_S = 83;
+int KEY_T = 84;
+int KEY_U = 85;
+int KEY_V = 86;
+int KEY_W = 87;
+int KEY_X = 88;
+int KEY_Y = 89;
+int KEY_Z = 90;
+int KEY_LEFT_BRACKET = 91;  /* [ */
+int KEY_BACKSLASH = 92;  /* \ */
+int KEY_RIGHT_BRACKET = 93;  /* ] */
+int KEY_GRAVE_ACCENT = 96;  /* ` */
+int KEY_WORLD_1 = 61; /* non-US #1 */
+int KEY_WORLD_2 = 62; /* non-US #2 */
+
+/* Function keys */
+int KEY_ESCAPE = 256;
+int KEY_ENTER = 257;
+int KEY_TAB = 258;
+int KEY_BACKSPACE = 259;
+int KEY_INSERT = 260;
+int KEY_DELETE = 261;
+int KEY_RIGHT = 262;
+int KEY_LEFT = 263;
+int KEY_DOWN = 264;
+int KEY_UP = 265;
+int KEY_PAGE_UP = 266;
+int KEY_PAGE_DOWN = 267;
+int KEY_HOME = 268;
+int KEY_END = 269;
+int KEY_CAPS_LOCK = 280;
+int KEY_SCROLL_LOCK = 281;
+int KEY_NUM_LOCK = 282;
+int KEY_PRINT_SCREEN = 283;
+int KEY_PAUSE = 284;
+int KEY_F1 = 290;
+int KEY_F2 = 291;
+int KEY_F3 = 292;
+int KEY_F4 = 293;
+int KEY_F5 = 294;
+int KEY_F6 = 295;
+int KEY_F7 = 296;
+int KEY_F8 = 297;
+int KEY_F9 = 298;
+int KEY_F10 = 299;
+int KEY_F11 = 300;
+int KEY_F12 = 301;
+int KEY_F13 = 302;
+int KEY_F14 = 303;
+int KEY_F15 = 304;
+int KEY_F16 = 305;
+int KEY_F17 = 306;
+int KEY_F18 = 307;
+int KEY_F19 = 308;
+int KEY_F20 = 309;
+int KEY_F21 = 310;
+int KEY_F22 = 311;
+int KEY_F23 = 312;
+int KEY_F24 = 313;
+int KEY_F25 = 314;
+int KEY_KP_0 = 320;
+int KEY_KP_1 = 321;
+int KEY_KP_2 = 322;
+int KEY_KP_3 = 323;
+int KEY_KP_4 = 324;
+int KEY_KP_5 = 325;
+int KEY_KP_6 = 326;
+int KEY_KP_7 = 327;
+int KEY_KP_8 = 328;
+int KEY_KP_9 = 329;
+int KEY_KP_DECIMAL = 330;
+int KEY_KP_DIVIDE = 331;
+int KEY_KP_MULTIPLY = 332;
+int KEY_KP_SUBTRACT = 333;
+int KEY_KP_ADD = 334;
+int KEY_KP_ENTER = 335;
+int KEY_KP_EQUAL = 336;
+int KEY_LEFT_SHIFT = 340;
+int KEY_LEFT_CONTROL = 341;
+int KEY_LEFT_ALT = 342;
+int KEY_LEFT_SUPER = 343;
+int KEY_RIGHT_SHIFT = 344;
+int KEY_RIGHT_CONTROL = 345;
+int KEY_RIGHT_ALT = 346;
+int KEY_RIGHT_SUPER = 347;
+int KEY_MENU = 348;
+
+int KEY_LAST = 348;
+
+// controller keys
+int KEY_CONTROLLER_A = 0;
+int KEY_CONTROLLER_B = 1;
+int KEY_CONTROLLER_Y = 3;
+int KEY_CONTROLLER_X = 2;
+int KEY_CONTROLLER_L1 = 4;
+int KEY_CONTROLLER_R1 = 5;
+// start, select
+int KEY_CONTROLLER_START = 7;
+int KEY_CONTROLLER_SELECT = 6;
+// L3, R3
+int KEY_CONTROLLER_L3 = 9;
+int KEY_CONTROLLER_R3 = 10;
+// up, down, left, right
+int KEY_CONTROLLER_UP = 11;
+int KEY_CONTROLLER_DOWN = 13;
+int KEY_CONTROLLER_LEFT = 14;
+int KEY_CONTROLLER_RIGHT = 12;
+
+// Functions
+bool IsKeyPressed(int key);
+bool IsKeyReleased(int key);
+bool IsMouseButtonPressed(int button);
+bool IsMouseButtonReleased(int button);
+int GetHorizontalAxis();
+int GetVerticalAxis();
+int GetMouseXAxis();
+int GetMouseYAxis();
+void SetMouseHidden(bool hidden);
+void SetMousePosition(float x, float y);
+
+// Example: if(Input.IsKeyPressed(Input.KEY_W) { /* do something here */ }
+```
+
+## Scene (still work-in-progress might crash)
+```cs
+string LoadScene(string scene_file_path);
+// Example: Scene.LoadScene("assets/level2.vault");
+```
+
+# ImGui
+Since ImGui is still a work-in-progress, you can read the source file in cs-assembly/API/ImGui/imgui.cs
+
+# Example script
+```cs
+using System;
+using Vault;
+
+namespace TextChanging
+{
+    public class ChangeText : Entity
+    {
+        Text3D text3D;
+
+        bool pressed = false;
+        bool is_happy = false;
+
+        void OnStart()
+        {
+            // We set the entity data
+            SetObjectID();
+
+            // We get the Text3D component that the GameObject has
+            text3D = GetComponent<Text3D>();
+        }
+
+        void OnUpdate()
+        {
+            // We check if we pressed the space key, if we did set is happy to the opposite of its current value
+            if (Input.IsKeyPressed(Input.KEY_SPACE) && !pressed)
+            {
+                is_happy = !is_happy;
+                pressed = true;
+            }
+            else if (Input.IsKeyReleased(Input.KEY_SPACE) && pressed)
+            {
+                // If the key was released then make the pressed go away
+                pressed = false;
+            }
+
+            text3D.text = is_happy ? "I'm happy!" : "I'm sad!";
+        }
+    }
+}
 ```
