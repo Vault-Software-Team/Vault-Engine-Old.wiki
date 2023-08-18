@@ -31,6 +31,23 @@ namespace YourNamespace
         {
 
         }
+
+        // This function will get called if a mouse is over the GameObject
+        void OnMouseEnter()
+        {
+
+        }
+
+        // This function will get called if a mouse isn't over the GameObject anymore
+        void OnMouseExit()
+        {
+
+        }
+        
+        void OnGUI()
+        {
+
+        }
     }
 }
 ```
