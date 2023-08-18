@@ -483,6 +483,10 @@ namespace TextChanging
 
             text3D.text = is_happy ? "I'm happy!" : "I'm sad!";
         }
+
+        void OnMouseEnter(){}
+        void OnMouseExit(){}
+        void OnGUI(){}
     }
 }
 ```
