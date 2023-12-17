@@ -179,6 +179,8 @@ float fov;
 float near;
 float far;
 bool mode2D; // If the camera is rendered in 2D
+Vector3 forward;
+Vector3 right;
 ```
 ## BoxCollider3D
 ```cs
@@ -239,11 +241,12 @@ float deltaTime;
 // class GameObject in Vault namespace
 string GetIDByName(string name);
 string GetIDByTag(string tag);
-void RemoveGameObject(string id); // BROKEN FOR NOW!
+void RemoveGameObject(string id); // NOTE: This schedules the GameObject to be removed at the end of the current frame, meaning you got to check if it's been removed the next frame !! same with Instantiate and Scene Change!
 void InstantiatePrefab(string prefab_path);
 void InstantiatePrefabWithProperties(string prefab_path, Vector3 position, Vector3 rotation, string parent_id) // parent_id is an optional argument, by default its NO_PARENT.
 
 // Example: GameObject.InstantiatePrefab("assets/prefabs/cube.prefab");
+// Example: GameObject.RemoveGameObject(GameObject.GetIDByName("Item"));
 ```
 
 ## Debug
@@ -263,10 +266,10 @@ void Init(client_id);
 void SetPresence(string details, string state, string largeImageKey, string largeImageText, string smallImageKey, string smallImageText);
 
 // Discord.Init("CLIENT_ID"); must be called in OnStart();
-// Discord.SetPresence can be called in OnUpdate
+// Discord.SetPresence can be called in OnUpdate();
 ```
 
-## Audio (2D Audio, kinda obselete)
+## Audio (2D Audio, kinda obselete STILL USABLE)
 ```cs
 // class Audio in Vault namespace
 void Play(string file, float volume, bool loop, int channel = -1);
@@ -439,6 +442,25 @@ void SetMousePosition(float x, float y);
 ```cs
 string LoadScene(string scene_file_path);
 // Example: Scene.LoadScene("assets/level2.vault");
+```
+
+## SaveFile namespace
+```cs
+bool SaveVariable(string save_file_path, string variable_name, string value)
+OR
+bool SaveVariable<T>(string save_file_path, string variable_name, T value)
+// Example: SaveFile.SaveVariable<Vector3>("assets/data.save", "position", transform.position);
+// Example: SaveFile.SaveVariable("assets/data.save", "position", "some data here");
+bool DeleteVariable(string save_file_path, string variable_name);
+T? GetVariable<T>(string save_file_path, string variable_name);
+// Example: SaveFile.GetVariable<int>("assets/data.save", "coins");
+```
+
+## Format namespace
+```cs
+string ToString(float value);
+string ToString(double value);
+// Example: Debug.Log("Value: " + Format.ToString(myFloatOrDoubleValue));
 ```
 
 # ImGui
